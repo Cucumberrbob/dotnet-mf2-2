@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(Mf2AppTargetFramework)</TargetFramework>
+    <RootNamespace>MF2.Benchmarks</RootNamespace>
+    <!-- Benchmarks measure the shipped code paths, not hand-optimised ones. -->
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/MF2/MF2.csproj" />
+    <ProjectReference Include="../../src/MF2.Globalization/MF2.Globalization.csproj" />
+    <ProjectReference Include="../../src/MF2.Globalization.Meziantou/MF2.Globalization.Meziantou.csproj" />
+  </ItemGroup>
+
+</Project>

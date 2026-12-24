@@ -1,0 +1,12 @@
+[package]
+name = "mf2-bench"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mf2-rs = { version = "1.0.1", features = ["dimension", "datetime"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

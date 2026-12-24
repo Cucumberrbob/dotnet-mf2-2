@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;netstandard2.1;net10.0;net11.0</TargetFrameworks>
+    <RootNamespace>MF2.BuildingBlocks</RootNamespace>
+    <AssemblyName>MF2.BuildingBlocks</AssemblyName>
+    <Description>Building blocks for MF2 function handlers: strict MF2 number-literal and digit-size parsing, typed option readers with spec error reporting, CLDR plural operands and the IMf2PluralRules provider interface (rule definitions come from NuGet packages such as Alrev.Intl.PluralRules), selector factories, and operand coercion helpers. Everything a custom :number-like function needs except the final formatting call.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Polyfill" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' or '$(TargetFramework)' == 'netstandard2.1'">
+    <PackageReference Include="System.Collections.Immutable" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Memory" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MF2/MF2.csproj" />
+  </ItemGroup>
+
+</Project>

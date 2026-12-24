@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MF2/MF2.csproj" />
+    <Project Path="src/MF2.BuildingBlocks/MF2.BuildingBlocks.csproj" />
+    <Project Path="src/MF2.Globalization/MF2.Globalization.csproj" />
+    <Project Path="src/MF2.Globalization.Meziantou/MF2.Globalization.Meziantou.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MF2.Tests/MF2.Tests.csproj" />
+    <Project Path="tests/MF2.Conformance/MF2.Conformance.csproj" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/MF2.Benchmarks/MF2.Benchmarks.csproj" />
+  </Folder>
+</Solution>

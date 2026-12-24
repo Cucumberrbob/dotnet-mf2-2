@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Rust benchmark build artifacts
+benchmarks/rust/target/

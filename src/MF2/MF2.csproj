@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- netstandard for reach, current .NET for consumers on modern runtimes.
+         The source is written once, as C# 15 / .NET 11, and backported with
+         Polyfill (see Directory.Packages.props). -->
+    <TargetFrameworks>netstandard2.0;netstandard2.1;net10.0;net11.0</TargetFrameworks>
+    <RootNamespace>MF2</RootNamespace>
+    <AssemblyName>MF2</AssemblyName>
+    <Description>Unicode MessageFormat 2.0 parser and formatter for .NET: spec data model, single-pass parser, data-model validation, and a formatting engine with fallback values and pattern selection. Locale-sensitive functions are supplied by MF2.Globalization or your own handlers.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Polyfill" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' or '$(TargetFramework)' == 'netstandard2.1'">
+    <PackageReference Include="System.Collections.Immutable" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Memory" />
+  </ItemGroup>
+
+</Project>

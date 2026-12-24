@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The Meziantou plural-rules package ships net10.0/net11.0 assets only,
+         so this adapter package targets the same frameworks. netstandard
+         consumers use MF2.Globalization's built-in Alrev-backed provider. -->
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <RootNamespace>MF2.Globalization</RootNamespace>
+    <AssemblyName>MF2.Globalization.Meziantou</AssemblyName>
+    <Description>Alternative CLDR plural-rule provider for MF2.Globalization, backed by the Meziantou.Framework.Globalization.PluralRules NuGet package. Use MeziantouPluralRules.ForCulture as the PluralRules factory in Mf2GlobalizationOptions.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Meziantou.Framework.Globalization.PluralRules" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MF2.BuildingBlocks/MF2.BuildingBlocks.csproj" />
+    <ProjectReference Include="../MF2.Globalization/MF2.Globalization.csproj" />
+  </ItemGroup>
+
+</Project>

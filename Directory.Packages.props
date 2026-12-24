@@ -1,0 +1,28 @@
+<Project>
+
+  <!-- Central Package Management: every PackageReference in the repo is
+       version-less; versions live here and only here. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Backports modern BCL APIs (ThrowIfNull, SearchValues, [StringSyntax], ...)
+         and compiler support attributes (required, CollectionBuilder, extension
+         markers) onto netstandard targets. 12.x requires the .NET 11 SDK. -->
+    <PackageVersion Include="Polyfill" Version="12.1.0" />
+
+    <!-- CLDR plural rules are NOT shipped in this repo; they come from NuGet
+         packages behind IMf2PluralRules. Alrev (netstandard2.0+) is the
+         MF2.Globalization default; Meziantou (net10.0+) is offered by the
+         MF2.Globalization.Meziantou package. -->
+    <PackageVersion Include="Alrev.Intl.PluralRules" Version="1.1.0" />
+    <PackageVersion Include="Meziantou.Framework.Globalization.PluralRules" Version="1.0.0" />
+
+    <!-- netstandard2.0 only (inbox from netstandard2.1 / modern .NET onward). -->
+    <PackageVersion Include="System.Memory" Version="4.6.3" />
+    <PackageVersion Include="System.Collections.Immutable" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

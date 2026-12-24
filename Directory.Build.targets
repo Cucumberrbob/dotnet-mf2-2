@@ -1,0 +1,11 @@
+<Project>
+
+  <!-- Pack the repository README into every library package. -->
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)README.md"
+          Pack="true"
+          PackagePath="\"
+          Link="README.md" />
+  </ItemGroup>
+
+</Project>
